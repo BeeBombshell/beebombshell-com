@@ -39,6 +39,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "writing", href: "/writing" },
   { label: "about", href: "/about" },
   { label: "ping", href: "/ping" },
+  { label: "resume", href: "/resume" },
 ];
 
 export function NotchNav({

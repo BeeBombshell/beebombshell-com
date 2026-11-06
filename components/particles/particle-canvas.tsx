@@ -163,6 +163,10 @@ export function ParticleCanvas() {
     window.__particleEngine?.morphTo(targetMode);
   }, [pathname]);
 
+  if (pathname === "/resume" || pathname?.startsWith("/resume/")) {
+    return null;
+  }
+
   return (
     <canvas
       ref={canvasRef}

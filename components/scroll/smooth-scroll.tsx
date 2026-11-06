@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
@@ -15,9 +16,12 @@ declare global {
 }
 
 export function SmoothScroll({ children }: SmoothScrollProps) {
+  const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
+    if (pathname === "/resume" || pathname?.startsWith("/resume/")) return;
+
     // Only enable smooth momentum scrolling on devices that do not prefer reduced motion
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
@@ -51,7 +55,7 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
       lenisRef.current = null;
       window.__lenis = undefined;
     };
-  }, []);
+  }, [pathname]);
 
   return <>{children}</>;
 }

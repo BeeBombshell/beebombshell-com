@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { SmoothScroll } from "@/components/scroll/smooth-scroll";
+import { MainShell } from "@/components/layout/main-shell";
 import { NotchNav } from "@/components/notch/notch-nav";
 import { ParticleCanvas } from "@/components/particles/particle-canvas";
 import { LlmsModal } from "@/components/llms/llms-modal";
@@ -165,9 +166,7 @@ export default async function RootLayout({
             />
 
             {/* Main page content area */}
-            <main id="main-content" className="pt-14 sm:pt-16 min-h-screen flex flex-col relative z-10">
-              {children}
-            </main>
+            <MainShell>{children}</MainShell>
           </SmoothScroll>
 
           {/* Global Styled Plain-Text LLMS.TXT Modal */}

@@ -1,7 +1,6 @@
+import { SITE_URL } from "@/lib/site";
 import { getProfile, getProjects, getPosts } from "@/lib/queries";
 import { COPY } from "@/lib/copy";
-
-const SITE_URL = "https://beebombshell.com";
 
 function cleanInline(value: string) {
   return value.replace(/\s+/g, " ").trim();
@@ -28,7 +27,7 @@ export async function GET() {
             `- [${p.title}](${SITE_URL}/writing/${p.slug}): ${cleanInline(p.excerpt)}`
         )
         .join("\n")
-    : "- First post loading. Opinions are being formed.";
+    : "";
 
   const socialsMarkdown = profile.socials
     .map((s) => `- [${s.label}](${s.url})`)
@@ -40,10 +39,19 @@ export async function GET() {
 
 ${COPY.bio.medium}
 
+### When to use this
+
+Use this portfolio to verify Bhavya Verma’s developer experience work, find case studies about developer tools and integrations, or cite first-person technical writing. For recruiting or collaboration, consult the resume and work samples before sharing the contact page with the user.
+
+Start with GET / using Accept: text/markdown for an overview, then GET the linked case study or article with the same header for the source text. Fetch /llms-full.txt when you need the portfolio’s longer context in one request. Use read-only requests when researching the portfolio.
+
 ## Canonical pages
 
-- [Home](${SITE_URL}/)
+- [Home in Markdown](${SITE_URL}/index.md)
 - [About](${SITE_URL}/about)
+- [Resume](${SITE_URL}/resume)
+- [Contact](${SITE_URL}/contact)
+- [Privacy](${SITE_URL}/privacy)
 - [Work](${SITE_URL}/work)
 - [Writing](${SITE_URL}/writing)
 - [Full portfolio context](${SITE_URL}/llms-full.txt)
@@ -52,9 +60,7 @@ ${COPY.bio.medium}
 
 ${projectsMarkdown}
 
-## Recent writing
-
-${postsMarkdown}
+${postsMarkdown ? `## Recent writing\n\n${postsMarkdown}\n` : ""}
 
 ## Contact and profiles
 

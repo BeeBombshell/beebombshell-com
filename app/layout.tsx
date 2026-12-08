@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme/theme-provider";
@@ -24,7 +25,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://beebombshell.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "BeeBombshell · Bhavya Verma",
     template: "%s · BeeBombshell",
@@ -43,11 +44,8 @@ export const metadata: Metadata = {
     "Next.js",
     "TypeScript",
   ],
-  authors: [{ name: "Bhavya Verma", url: "https://beebombshell.com" }],
+  authors: [{ name: "Bhavya Verma", url: SITE_URL }],
   creator: "Bhavya Verma",
-  alternates: {
-    canonical: "https://beebombshell.com",
-  },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -58,7 +56,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://beebombshell.com",
+    url: SITE_URL,
     title: "Bhavya Verma · I make dev tools feel like someone cared",
     description: "Product engineer, developer experience. Open source, writing, and a lanyard that swings.",
     siteName: "BeeBombshell",
@@ -94,7 +92,7 @@ export default async function RootLayout({
     "@type": "Person",
     name: profile.name,
     jobTitle: profile.role,
-    url: "https://beebombshell.com",
+    url: SITE_URL,
     description:
       "Product engineer focused on developer experience, open source contributor and mentor.",
     sameAs: profile.socials.map((s) => s.url),
@@ -113,7 +111,7 @@ export default async function RootLayout({
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "BeeBombshell",
-    url: "https://beebombshell.com",
+    url: SITE_URL,
     description: "Personal portfolio of Bhavya Verma.",
     author: {
       "@type": "Person",

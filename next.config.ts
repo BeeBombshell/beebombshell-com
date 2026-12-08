@@ -12,6 +12,17 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async rewrites() {
+    return {
+      fallback: [
+        {
+          source: "/:path*",
+          has: [{ type: "header", key: "x-bee-markdown-fallback", value: "1" }],
+          destination: "/agent-markdown",
+        },
+      ],
+    };
+  },
   async redirects() {
     return [
       {

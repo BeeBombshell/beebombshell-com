@@ -1,7 +1,6 @@
+import { SITE_URL } from "@/lib/site";
 import { getProfile, getProjects, getPosts } from "@/lib/queries";
 import { COPY } from "@/lib/copy";
-
-const SITE_URL = "https://beebombshell.com";
 
 export async function GET() {
   const [profile, projects, posts] = await Promise.all([

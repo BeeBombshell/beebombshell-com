@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { unstable_cache } from "next/cache";
+import portfolioProjects from "../content/portfolio-projects.json";
 import type { QueryDocumentSnapshot } from "firebase-admin/firestore";
 import { firestore } from "./firebase-admin";
 import { REVALIDATE_TAGS } from "./revalidate";
@@ -94,6 +95,15 @@ async function fetchProjects(): Promise<Project[]> {
   if (projects.length === 0) {
     const raw = readSeedFile<unknown[]>("projects.json");
     projects = raw.map((item) => ProjectSchema.parse(item));
+  }
+
+  // Keep CMS records authoritative while allowing repository-managed work entries.
+  const knownSlugs = new Set(projects.map((project) => project.slug));
+  const additional = ProjectSchema.array()
+    .parse(portfolioProjects)
+    .filter((project) => !knownSlugs.has(project.slug));
+  if (additional.length > 0) {
+    projects = [...projects, ...additional].sort((a, b) => a.order - b.order);
   }
 
   // Augment with real GitHub star counts and creation year (ISR revalidate: 3600)

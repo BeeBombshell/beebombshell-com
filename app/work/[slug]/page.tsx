@@ -160,28 +160,30 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             <ArticleContent html={html} />
           </section>
 
-          <section className="border-t border-[var(--line)] pt-8">
-            <h2 className="text-xl sm:text-2xl font-normal tracking-[-0.02em] text-[var(--fg)] mb-4 font-sans">
-              Engineering Principles
-            </h2>
-            <ul className="space-y-3 text-sm sm:text-base text-[var(--mut)] font-sans">
-              <li className="flex items-start gap-3">
-                <span>
-                  <strong>Zero compromise frame budget:</strong> Engineered to hold 60fps on mid-tier mobile hardware and low-power devices.
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span>
-                  <strong>Physical tactile feel:</strong> Spring mechanics, velocity preservation, and responsive collision boundaries.
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span>
-                  <strong>Resilient fallbacks:</strong> Clean degradation on reduced motion settings, touch interfaces, and server caching.
-                </span>
-              </li>
-            </ul>
-          </section>
+          {project.slug === "beebombshell-com" && (
+            <section className="border-t border-[var(--line)] pt-8">
+              <h2 className="text-xl sm:text-2xl font-normal tracking-[-0.02em] text-[var(--fg)] mb-4 font-sans">
+                Engineering Principles
+              </h2>
+              <ul className="space-y-3 text-sm sm:text-base text-[var(--mut)] font-sans">
+                <li className="flex items-start gap-3">
+                  <span>
+                    <strong>Zero compromise frame budget:</strong> Engineered to hold 60fps on mid-tier mobile hardware and low-power devices.
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span>
+                    <strong>Physical tactile feel:</strong> Spring mechanics, velocity preservation, and responsive collision boundaries.
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span>
+                    <strong>Resilient fallbacks:</strong> Clean degradation on reduced motion settings, touch interfaces, and server caching.
+                  </span>
+                </li>
+              </ul>
+            </section>
+          )}
         </article>
       </div>
 

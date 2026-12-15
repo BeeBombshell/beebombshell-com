@@ -1,0 +1,39 @@
+[
+  {
+    "slug": "agent-wrapped",
+    "title": "Agent Wrapped",
+    "blurb": "Guess your coding-agent archetype. A local-first CLI turns the history you approve into a shareable sticker card.",
+    "body": "## A Wrapped for coding agents\n\nI built Agent Wrapped to make a year of coding with AI feel a little more tangible. It turns the local history you approve into one of 13 archetype cards you can download and share.\n\n## What stays on your machine\n\nThe TypeScript CLI normalizes approved session logs, calculates stats locally, and opens the card in a local browser preview. The card uses counts, durations, and fixed phrases. It never includes raw prompts, code, or repository names. The result reflects the history still available on your device, not necessarily the whole year.\n\nTry guessing your archetype before you [browse the gallery](https://wrapped.beebombshell.com/gallery/).",
+    "stack": [
+      "TypeScript",
+      "Node.js",
+      "React",
+      "Canvas"
+    ],
+    "links": {
+      "repo": "https://github.com/BeeBombshell/agent-wrapped",
+      "live": "https://wrapped.beebombshell.com/gallery/"
+    },
+    "year": 2026,
+    "order": 0,
+    "featured": true
+  },
+  {
+    "slug": "framer-cms-data-sync",
+    "title": "Framer CMS Data Sync",
+    "blurb": "A Framer plugin that syncs BuildShip workflow data into the CMS without rewriting unchanged items.",
+    "body": "## From a workflow to a Framer collection\n\nI built this plugin at BuildShip so Framer users could pull data from sources like Supabase, Airtable, or Google Sheets without copying rows by hand. A BuildShip workflow serves the data through an API endpoint, and the plugin maps it to a Framer CMS collection.\n\nOn repeat syncs, the plugin inserts new items and updates changed ones while leaving unchanged content alone.",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Framer Plugin SDK",
+      "BuildShip"
+    ],
+    "links": {
+      "live": "https://www.framer.com/marketplace/plugins/cms-data-sync/"
+    },
+    "year": 2025,
+    "order": 10,
+    "featured": false
+  }
+]
